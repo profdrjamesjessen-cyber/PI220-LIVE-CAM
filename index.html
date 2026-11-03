@@ -1,0 +1,210 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#071321">
+
+    <title>PI220 LIVE CAM</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <main class="app-shell">
+
+        <!-- TOP BAR -->
+        <header class="topbar">
+
+            <div class="brand">
+
+                <div class="brand-mark">
+                    PI<span>220</span>
+                </div>
+
+                <div>
+                    <div class="eyebrow">
+                        PARALLEL INDUSTRIES 220
+                    </div>
+
+                    <h1>LIVE CAM</h1>
+                </div>
+
+            </div>
+
+            <div class="status-wrap">
+                <span id="statusDot" class="status-dot"></span>
+                <span id="statusText">CAMERA OFF</span>
+            </div>
+
+        </header>
+
+
+        <!-- MAIN WORKSPACE -->
+        <section class="workspace">
+
+            <div class="section-heading">
+
+                <div>
+                    <div class="eyebrow">
+                        LOCAL DEVICE INTERFACE
+                    </div>
+
+                    <h2>Camera monitor</h2>
+                </div>
+
+                <div class="privacy-tag">
+                    LOCAL ONLY · NO UPLOAD
+                </div>
+
+            </div>
+
+
+            <!-- VIDEO FRAME -->
+            <div class="video-frame" id="videoFrame">
+
+                <video
+                    id="cameraVideo"
+                    autoplay
+                    playsinline
+                    muted>
+                </video>
+
+
+                <!-- PI220 TACTICAL VISION OVERLAY -->
+                <div
+                    class="tactical-overlay"
+                    id="tacticalOverlay">
+
+                    <div class="tactical-crosshair">
+                        <span></span>
+                    </div>
+
+                    <div class="tactical-coordinate top-left">
+                        PI220 / CAM-01
+                    </div>
+
+                    <div class="tactical-coordinate top-right">
+                        LIVE INPUT
+                    </div>
+
+                    <div class="tactical-coordinate bottom-left">
+                        OPTICAL GRID
+                    </div>
+
+                    <div class="tactical-coordinate bottom-right">
+                        SYSTEM ACTIVE
+                    </div>
+
+                    <div class="corner corner-tl"></div>
+                    <div class="corner corner-tr"></div>
+                    <div class="corner corner-bl"></div>
+                    <div class="corner corner-br"></div>
+
+                </div>
+                <!-- END TACTICAL VISION -->
+
+
+                <!-- CAMERA STANDBY -->
+                <div class="placeholder" id="placeholder">
+
+                    <div class="camera-symbol">◎</div>
+
+                    <strong>CAMERA STANDBY</strong>
+
+                    <p>
+                        Start the camera and allow browser permission
+                        to display your live feed.
+                    </p>
+
+                </div>
+
+
+                <div class="video-label">
+                    PI220 / LIVE INPUT
+                </div>
+
+            </div>
+            <!-- END VIDEO FRAME -->
+
+
+            <!-- CAMERA CONTROLS -->
+            <div class="controls">
+
+                <button
+                    id="startButton"
+                    class="button primary">
+                    START CAMERA
+                </button>
+
+                <button
+                    id="stopButton"
+                    class="button"
+                    disabled>
+                    STOP CAMERA
+                </button>
+
+
+                <label class="select-wrap">
+                    CAMERA
+
+                    <select id="cameraSelect" disabled>
+                        <option value="">Default camera</option>
+                    </select>
+                </label>
+
+
+                <button
+                    id="fullscreenButton"
+                    class="button">
+                    FULLSCREEN
+                </button>
+
+
+                <button
+                    id="tacticalToggle"
+                    class="button">
+                    GRID: ON
+                </button>
+
+
+                <button
+                    id="nightVisionToggle"
+                    class="button">
+                    NIGHT VISION: OFF
+                </button>
+
+            </div>
+
+
+            <!-- SYSTEM MESSAGE -->
+            <p id="message" class="message">
+                Ready. Your camera will remain off until you start it.
+            </p>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer>
+
+            <span>
+                PI220 LIVE CAM · APPLICATION 001
+            </span>
+
+            <span>
+                INDEPENDENT APPLICATION DEVELOPMENT
+            </span>
+
+        </footer>
+
+    </main>
+
+
+    <!-- APPLICATION ENGINE -->
+    <script src="js/app.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,983 @@
+
+/* =====================================================
+   PI220 LIVE CAM
+   APPLICATION 001 — VISUAL FOUNDATION
+   CORPORATE TACTICAL INTERFACE
+   VERSION 0.3
+===================================================== */
+
+
+/* =====================================================
+   01. GLOBAL FOUNDATION
+===================================================== */
+
+:root {
+    --bg-main: #050d17;
+    --bg-panel: #091827;
+    --bg-panel-light: #0d2032;
+
+    --cyan: #36c9e8;
+    --cyan-soft: #82e5f5;
+    --cyan-dark: #167f9c;
+
+    --gold: #c7a66a;
+
+    --text-main: #e5f0f7;
+    --text-muted: #8198a9;
+
+    --border: rgba(91, 174, 204, 0.22);
+    --border-strong: rgba(54, 201, 232, 0.45);
+
+    --success: #4ed6a0;
+    --danger: #e16d76;
+
+    --font-main: Arial, Helvetica, sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+    margin: 0;
+}
+
+body {
+    min-height: 100vh;
+    padding: 30px;
+
+    background:
+        radial-gradient(
+            circle at 50% 0%,
+            rgba(22, 75, 105, 0.20),
+            transparent 45%
+        ),
+        var(--bg-main);
+
+    color: var(--text-main);
+    font-family: var(--font-main);
+
+    -webkit-font-smoothing: antialiased;
+}
+
+
+/* =====================================================
+   02. APPLICATION SHELL
+===================================================== */
+
+.app-shell {
+    width: 100%;
+    max-width: 1200px;
+    min-height: calc(100vh - 60px);
+
+    margin: 0 auto;
+
+    display: flex;
+    flex-direction: column;
+
+    background: rgba(7, 19, 33, 0.96);
+
+    border: 1px solid var(--border);
+    border-radius: 8px;
+
+    box-shadow:
+        0 25px 80px rgba(0, 0, 0, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.025);
+
+    overflow: hidden;
+}
+
+
+/* =====================================================
+   03. TOP BAR
+===================================================== */
+
+.topbar {
+    min-height: 94px;
+    padding: 20px 28px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+
+    background: linear-gradient(
+        110deg,
+        #0b1c2c,
+        #091522
+    );
+
+    border-bottom: 1px solid var(--border);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+}
+
+.brand-mark {
+    width: 54px;
+    height: 54px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid var(--cyan-dark);
+
+    color: var(--text-main);
+
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -1px;
+
+    background: rgba(22, 127, 156, 0.08);
+
+    box-shadow:
+        inset 0 0 18px rgba(54, 201, 232, 0.05);
+}
+
+.brand-mark span {
+    color: var(--cyan);
+}
+
+.eyebrow {
+    color: var(--cyan);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.brand h1 {
+    margin: 5px 0 0;
+
+    color: var(--text-main);
+
+    font-size: 23px;
+    font-weight: 600;
+    letter-spacing: 3px;
+}
+
+
+/* =====================================================
+   04. CAMERA STATUS
+===================================================== */
+
+.status-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    color: var(--text-muted);
+
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.status-dot {
+    width: 9px;
+    height: 9px;
+
+    border-radius: 50%;
+
+    background: #526475;
+
+    box-shadow: 0 0 8px rgba(82, 100, 117, 0.3);
+}
+
+.status-dot.live {
+    background: var(--success);
+
+    box-shadow:
+        0 0 8px rgba(78, 214, 160, 0.7),
+        0 0 18px rgba(78, 214, 160, 0.3);
+}
+
+
+/* =====================================================
+   05. MAIN WORKSPACE
+===================================================== */
+
+.workspace {
+    width: 100%;
+    padding: 30px;
+
+    flex: 1;
+}
+
+.section-heading {
+    margin-bottom: 22px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.section-heading h2 {
+    margin: 7px 0 0;
+
+    color: var(--text-main);
+
+    font-size: 19px;
+    font-weight: 500;
+}
+
+.privacy-tag {
+    padding: 9px 12px;
+
+    color: var(--success);
+
+    border: 1px solid rgba(78, 214, 160, 0.25);
+    background: rgba(78, 214, 160, 0.05);
+
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+
+/* =====================================================
+   06. VIDEO FRAME
+===================================================== */
+
+.video-frame {
+    position: relative;
+    isolation: isolate;
+
+    width: 100%;
+    min-height: 320px;
+    aspect-ratio: 16 / 9;
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle,
+            #10283a,
+            #030910 75%
+        );
+
+    border: 1px solid var(--border-strong);
+
+    box-shadow:
+        inset 0 0 45px rgba(0, 0, 0, 0.65),
+        0 0 25px rgba(0, 0, 0, 0.15);
+}
+
+.video-frame::before {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    z-index: 2;
+
+    pointer-events: none;
+
+    background: linear-gradient(
+        180deg,
+        rgba(0, 0, 0, 0.12),
+        transparent 20%,
+        transparent 80%,
+        rgba(0, 0, 0, 0.25)
+    );
+}
+
+#cameraVideo {
+    position: absolute;
+    inset: 0;
+
+    z-index: 1;
+
+    width: 100%;
+    height: 100%;
+
+    display: none;
+
+    object-fit: contain;
+
+    background: #02070c;
+
+    transition: filter 0.25s ease;
+}
+
+#cameraVideo.active {
+    display: block;
+}
+
+
+/* =====================================================
+   07. CAMERA STANDBY
+===================================================== */
+
+.placeholder {
+    position: absolute;
+    inset: 0;
+
+    z-index: 3;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    padding: 25px;
+
+    text-align: center;
+}
+
+.camera-symbol {
+    margin-bottom: 17px;
+
+    color: var(--cyan);
+
+    font-size: 48px;
+    font-weight: 300;
+
+    text-shadow:
+        0 0 20px rgba(54, 201, 232, 0.35);
+}
+
+.placeholder strong {
+    color: var(--text-main);
+
+    font-size: 12px;
+    letter-spacing: 3px;
+}
+
+.placeholder p {
+    max-width: 380px;
+
+    margin: 12px 0 0;
+
+    color: var(--text-muted);
+
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.video-label {
+    position: absolute;
+    left: 16px;
+    bottom: 14px;
+
+    z-index: 11;
+
+    padding: 7px 10px;
+
+    color: var(--cyan-soft);
+
+    background: rgba(3, 10, 17, 0.78);
+    border: 1px solid rgba(54, 201, 232, 0.2);
+
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+
+    pointer-events: none;
+}
+
+
+/* =====================================================
+   08. TACTICAL VISION OVERLAY
+===================================================== */
+
+.tactical-overlay {
+    position: absolute;
+    inset: 0;
+
+    z-index: 10;
+
+    display: none;
+
+    overflow: hidden;
+
+    pointer-events: none;
+}
+
+.video-frame.live .tactical-overlay {
+    display: block;
+}
+
+/* Optical grid */
+
+.tactical-overlay::before {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background-image:
+        linear-gradient(
+            rgba(54, 201, 232, 0.12) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(54, 201, 232, 0.12) 1px,
+            transparent 1px
+        );
+
+    background-size: 40px 40px;
+
+    opacity: 0.65;
+}
+
+/* Central crosshair */
+
+.tactical-crosshair {
+    position: absolute;
+
+    left: 50%;
+    top: 50%;
+
+    width: 90px;
+    height: 90px;
+
+    transform: translate(-50%, -50%);
+
+    border: 1px solid rgba(54, 201, 232, 0.55);
+    border-radius: 50%;
+}
+
+.tactical-crosshair::before,
+.tactical-crosshair::after {
+    content: "";
+
+    position: absolute;
+
+    background: rgba(54, 201, 232, 0.65);
+}
+
+.tactical-crosshair::before {
+    width: 1px;
+    height: 120px;
+
+    left: 50%;
+    top: -15px;
+}
+
+.tactical-crosshair::after {
+    height: 1px;
+    width: 120px;
+
+    top: 50%;
+    left: -15px;
+}
+
+.tactical-crosshair span {
+    position: absolute;
+
+    width: 8px;
+    height: 8px;
+
+    left: 50%;
+    top: 50%;
+
+    transform: translate(-50%, -50%);
+
+    border: 1px solid var(--cyan-soft);
+    border-radius: 50%;
+}
+
+/* Overlay coordinates */
+
+.tactical-coordinate {
+    position: absolute;
+
+    padding: 7px 9px;
+
+    color: var(--cyan-soft);
+
+    background: rgba(2, 12, 20, 0.65);
+    border: 1px solid rgba(54, 201, 232, 0.2);
+
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.top-left {
+    top: 16px;
+    left: 16px;
+}
+
+.top-right {
+    top: 16px;
+    right: 16px;
+}
+
+.bottom-left {
+    bottom: 16px;
+    left: 16px;
+}
+
+.bottom-right {
+    bottom: 16px;
+    right: 16px;
+}
+
+/* Tactical corner markers */
+
+.corner {
+    position: absolute;
+
+    width: 25px;
+    height: 25px;
+
+    border-color: var(--cyan);
+    border-style: solid;
+
+    opacity: 0.85;
+}
+
+.corner-tl {
+    top: 10px;
+    left: 10px;
+
+    border-width: 2px 0 0 2px;
+}
+
+.corner-tr {
+    top: 10px;
+    right: 10px;
+
+    border-width: 2px 2px 0 0;
+}
+
+.corner-bl {
+    bottom: 10px;
+    left: 10px;
+
+    border-width: 0 0 2px 2px;
+}
+
+.corner-br {
+    bottom: 10px;
+    right: 10px;
+
+    border-width: 0 2px 2px 0;
+}
+
+
+/* =====================================================
+   09. GRID CONTROL
+===================================================== */
+
+.video-frame.grid-disabled .tactical-overlay::before {
+    display: none;
+}
+
+.video-frame.grid-disabled .tactical-crosshair {
+    display: none;
+}
+
+
+/* =====================================================
+   10. NIGHT VISION EFFECT
+===================================================== */
+
+.video-frame.night-vision #cameraVideo {
+    filter:
+        grayscale(1)
+        sepia(1)
+        hue-rotate(75deg)
+        saturate(3)
+        brightness(1.15)
+        contrast(1.3);
+}
+
+.video-frame.night-vision .tactical-overlay::before {
+    background-image:
+        linear-gradient(
+            rgba(95, 255, 125, 0.16) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(95, 255, 125, 0.16) 1px,
+            transparent 1px
+        );
+}
+
+.video-frame.night-vision .tactical-coordinate {
+    color: #a5ffad;
+
+    border-color: rgba(95, 255, 125, 0.4);
+}
+
+.video-frame.night-vision .corner {
+    border-color: #75ff91;
+}
+
+.video-frame.night-vision .tactical-crosshair {
+    border-color: rgba(95, 255, 125, 0.7);
+}
+
+
+/* =====================================================
+   11. CONTROL PANEL
+===================================================== */
+
+.controls {
+    margin-top: 20px;
+
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 10px;
+}
+
+.button {
+    min-height: 39px;
+    padding: 0 15px;
+
+    color: var(--text-main);
+
+    background: #102338;
+
+    border: 1px solid var(--border);
+    border-radius: 3px;
+
+    font-family: inherit;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.button:hover:not(:disabled) {
+    color: var(--cyan-soft);
+
+    background: #15334a;
+
+    border-color: var(--cyan-dark);
+}
+
+.button:focus-visible {
+    outline: 2px solid var(--cyan);
+    outline-offset: 3px;
+}
+
+.button.primary {
+    color: #03111a;
+
+    background: var(--cyan);
+
+    border-color: var(--cyan);
+}
+
+.button.primary:hover:not(:disabled) {
+    color: #03111a;
+
+    background: var(--cyan-soft);
+
+    box-shadow:
+        0 0 15px rgba(54, 201, 232, 0.2);
+}
+
+.button:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+
+/* =====================================================
+   12. CAMERA SELECTOR
+===================================================== */
+
+.select-wrap {
+    min-height: 39px;
+    padding: 0 10px;
+
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    color: var(--text-muted);
+
+    background: #0b1c2c;
+
+    border: 1px solid var(--border);
+
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.select-wrap select {
+    max-width: 180px;
+    min-width: 110px;
+
+    padding: 8px 5px;
+
+    color: var(--text-main);
+
+    background: transparent;
+
+    border: none;
+    outline: none;
+
+    font-family: inherit;
+    font-size: 11px;
+}
+
+.select-wrap select option {
+    color: var(--text-main);
+    background: var(--bg-panel);
+}
+
+.select-wrap select:disabled {
+    opacity: 0.45;
+}
+
+
+/* =====================================================
+   13. SYSTEM MESSAGE
+===================================================== */
+
+.message {
+    min-height: 18px;
+
+    margin: 17px 0 0;
+
+    color: var(--text-muted);
+
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+
+/* =====================================================
+   14. FOOTER
+===================================================== */
+
+footer {
+    min-height: 48px;
+    padding: 14px 28px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    background: #07121e;
+
+    border-top: 1px solid var(--border);
+
+    color: #71889a;
+
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 1.3px;
+}
+
+
+/* =====================================================
+   15. FULLSCREEN MODE
+===================================================== */
+
+.video-frame:fullscreen {
+    width: 100%;
+    height: 100%;
+
+    max-width: none;
+    max-height: none;
+
+    aspect-ratio: auto;
+
+    background: #02070c;
+}
+
+.video-frame:fullscreen #cameraVideo {
+    object-fit: contain;
+}
+
+.video-frame:fullscreen .tactical-crosshair {
+    width: 120px;
+    height: 120px;
+}
+
+
+/* =====================================================
+   16. RESPONSIVE TABLET
+===================================================== */
+
+@media (max-width: 900px) {
+
+    body {
+        padding: 18px;
+    }
+
+    .app-shell {
+        min-height: calc(100vh - 36px);
+    }
+
+    .workspace {
+        padding: 23px;
+    }
+
+    .controls {
+        gap: 8px;
+    }
+
+    .button {
+        padding: 0 12px;
+    }
+
+}
+
+
+/* =====================================================
+   17. RESPONSIVE MOBILE
+===================================================== */
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 0;
+    }
+
+    .app-shell {
+        min-height: 100vh;
+
+        border: none;
+        border-radius: 0;
+    }
+
+    .topbar {
+        min-height: 78px;
+
+        padding: 15px 17px;
+    }
+
+    .brand {
+        gap: 11px;
+    }
+
+    .brand-mark {
+        width: 44px;
+        height: 44px;
+
+        font-size: 14px;
+    }
+
+    .brand h1 {
+        font-size: 18px;
+        letter-spacing: 2px;
+    }
+
+    .eyebrow {
+        font-size: 8px;
+        letter-spacing: 1.3px;
+    }
+
+    .status-wrap {
+        gap: 7px;
+
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+
+    .workspace {
+        padding: 20px 15px;
+    }
+
+    .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .section-heading h2 {
+        font-size: 17px;
+    }
+
+    .video-frame {
+        min-height: 220px;
+        aspect-ratio: 4 / 3;
+    }
+
+    .controls {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 9px;
+    }
+
+    .button {
+        width: 100%;
+        min-height: 42px;
+        padding: 0 7px;
+
+        font-size: 8px;
+    }
+
+    .select-wrap {
+        grid-column: 1 / -1;
+
+        width: 100%;
+        min-height: 42px;
+
+        justify-content: space-between;
+    }
+
+    .select-wrap select {
+        max-width: 70%;
+        flex: 1;
+    }
+
+    .tactical-coordinate {
+        padding: 5px 6px;
+        font-size: 7px;
+        letter-spacing: 1px;
+    }
+
+    .tactical-crosshair {
+        width: 65px;
+        height: 65px;
+    }
+
+    .tactical-crosshair::before {
+        height: 90px;
+        top: -13px;
+    }
+
+    .tactical-crosshair::after {
+        width: 90px;
+        left: -13px;
+    }
+
+    .video-label {
+        font-size: 8px;
+    }
+
+    footer {
+        padding: 13px 15px;
+
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 8px;
+
+        font-size: 7px;
+    }
+
+}
+
+
+/* =====================================================
+   END OF PI220 LIVE CAM VISUAL FOUNDATION
+===================================================== */
