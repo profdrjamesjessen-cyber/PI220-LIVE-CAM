@@ -1,213 +1,611 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#071321">
 
-    <title>PI220 LIVE CAM</title>
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
 
+    <meta
+        name="theme-color"
+        content="#071321"
+    >
+
+    <meta
+        name="description"
+        content="PI220 LIVE CAM — Parallel Industries 220 Communications Interface"
+    >
+
+    <title>PI220 LIVE CAM | Communications</title>
+
+    <!-- CORPORATE VISUAL SYSTEM -->
     <link rel="stylesheet" href="css/style.css">
+
 </head>
+
 
 <body>
 
-    <main class="app-shell">
+    <!-- =================================================
+         PI220 APPLICATION SHELL
+    ================================================== -->
 
-        <!-- TOP BAR -->
+    <main class="app-shell" id="appShell">
+
+
+        <!-- =================================================
+             01. CORPORATE HEADER
+        ================================================== -->
+
         <header class="topbar">
 
             <div class="brand">
 
-                <div class="brand-mark">
+                <div class="brand-mark" aria-label="PI220">
                     PI<span>220</span>
                 </div>
 
-                <div>
+                <div class="brand-information">
+
                     <div class="eyebrow">
                         PARALLEL INDUSTRIES 220
                     </div>
 
                     <h1>LIVE CAM</h1>
+
+                    <div class="brand-subtitle">
+                        COMMUNICATIONS WORKSTATION
+                    </div>
+
                 </div>
 
             </div>
 
+
+            <!-- LOCAL SYSTEM STATUS -->
+
             <div class="status-wrap">
-                <span id="statusDot" class="status-dot"></span>
-                <span id="statusText">CAMERA OFF</span>
+
+                <span
+                    id="statusDot"
+                    class="status-dot"
+                    aria-hidden="true">
+                </span>
+
+                <span id="statusText">
+                    CAMERA OFF
+                </span>
+
             </div>
 
         </header>
 
 
-        <!-- MAIN WORKSPACE -->
-        <section class="workspace">
+        <!-- =================================================
+             02. COMMUNICATIONS WORKSPACE
+        ================================================== -->
+
+        <section
+            class="workspace"
+            aria-label="Communications workspace">
+
+
+            <!-- WORKSPACE HEADING -->
 
             <div class="section-heading">
 
                 <div>
+
                     <div class="eyebrow">
-                        LOCAL DEVICE INTERFACE
+                        PI220 / OPTICAL COMMUNICATIONS
                     </div>
 
-                    <h2>Camera monitor</h2>
-                </div>
+                    <h2>Video interface</h2>
 
-                <div class="privacy-tag">
-                    LOCAL ONLY · NO UPLOAD
-                </div>
-
-            </div>
-
-
-            <!-- VIDEO FRAME -->
-            <div class="video-frame" id="videoFrame">
-
-                <video
-                    id="cameraVideo"
-                    autoplay
-                    playsinline
-                    muted>
-                </video>
-
-
-                <!-- PI220 TACTICAL VISION OVERLAY -->
-                <div
-                    class="tactical-overlay"
-                    id="tacticalOverlay">
-
-                    <div class="tactical-crosshair">
-                        <span></span>
-                    </div>
-
-                    <div class="tactical-coordinate top-left">
-                        PI220 / CAM-01
-                    </div>
-
-                    <div class="tactical-coordinate top-right">
-                        LIVE INPUT
-                    </div>
-
-                    <div class="tactical-coordinate bottom-left">
-                        OPTICAL GRID
-                    </div>
-
-                    <div class="tactical-coordinate bottom-right">
-                        SYSTEM ACTIVE
-                    </div>
-
-                    <div class="corner corner-tl"></div>
-                    <div class="corner corner-tr"></div>
-                    <div class="corner corner-bl"></div>
-                    <div class="corner corner-br"></div>
-
-                </div>
-                <!-- END TACTICAL VISION -->
-
-
-                <!-- CAMERA STANDBY -->
-                <div class="placeholder" id="placeholder">
-
-                    <div class="camera-symbol">◎</div>
-
-                    <strong>CAMERA STANDBY</strong>
-
-                    <p>
-                        Start the camera and allow browser permission
-                        to display your live feed.
+                    <p class="workspace-description">
+                        Local camera monitoring and remote participant workspace.
                     </p>
 
                 </div>
 
 
-                <div class="video-label">
-                    PI220 / LIVE INPUT
+                <div class="privacy-tag">
+
+                    <span class="privacy-indicator"></span>
+
+                    LOCAL INPUT · PRIVATE
+
                 </div>
 
             </div>
-            <!-- END VIDEO FRAME -->
 
 
-            <!-- CAMERA CONTROLS -->
-            <div class="controls">
+            <!-- =================================================
+                 03. VIDEO MONITOR SYSTEM
+            ================================================== -->
 
-                <button
-                    id="startButton"
-                    class="button primary">
-                    START CAMERA
-                </button>
-
-                <button
-                    id="stopButton"
-                    class="button"
-                    disabled>
-                    STOP CAMERA
-                </button>
+            <section
+                class="video-workspace"
+                aria-label="Video monitors">
 
 
-                <label class="select-wrap">
-                    CAMERA
+                <!-- =========================================
+                     LOCAL CAMERA MONITOR
+                ========================================== -->
 
-                    <select id="cameraSelect" disabled>
-                        <option value="">Default camera</option>
-                    </select>
-                </label>
-
-
-                <button
-                    id="fullscreenButton"
-                    class="button">
-                    FULLSCREEN
-                </button>
+                <article
+                    class="video-panel local-panel"
+                    aria-label="Local camera">
 
 
-                <button
-                    id="tacticalToggle"
-                    class="button">
-                    GRID: ON
-                </button>
+                    <div class="panel-heading">
+
+                        <div class="panel-title-group">
+
+                            <span class="panel-indicator local-indicator"></span>
+
+                            <div>
+
+                                <h3>LOCAL CAMERA</h3>
+
+                                <span class="panel-subtitle">
+                                    PI220 / CAM-01
+                                </span>
+
+                            </div>
+
+                        </div>
 
 
-                <button
-                    id="nightVisionToggle"
-                    class="button">
-                    NIGHT VISION: OFF
-                </button>
+                        <span class="panel-badge" id="localPanelStatus">
+                            STANDBY
+                        </span>
+
+                    </div>
+
+
+                    <!-- LOCAL VIDEO FRAME -->
+
+                    <div
+                        class="video-frame local-video-frame"
+                        id="videoFrame">
+
+
+                        <video
+                            id="cameraVideo"
+                            autoplay
+                            playsinline
+                            muted
+                            aria-label="Local camera video">
+                        </video>
+
+
+                        <!-- TACTICAL OPTICAL OVERLAY -->
+
+                        <div
+                            class="tactical-overlay"
+                            id="tacticalOverlay"
+                            aria-hidden="true">
+
+                            <div class="tactical-crosshair">
+                                <span></span>
+                            </div>
+
+                            <div class="tactical-coordinate top-left">
+                                PI220 / CAM-01
+                            </div>
+
+                            <div class="tactical-coordinate top-right">
+                                LIVE INPUT
+                            </div>
+
+                            <div class="tactical-coordinate bottom-left">
+                                OPTICAL GRID
+                            </div>
+
+                            <div class="tactical-coordinate bottom-right">
+                                SYSTEM ACTIVE
+                            </div>
+
+                            <div class="corner corner-tl"></div>
+                            <div class="corner corner-tr"></div>
+                            <div class="corner corner-bl"></div>
+                            <div class="corner corner-br"></div>
+
+                        </div>
+
+
+                        <!-- LOCAL STANDBY SCREEN -->
+
+                        <div
+                            class="placeholder"
+                            id="placeholder">
+
+                            <div class="camera-symbol">
+                                ◎
+                            </div>
+
+                            <strong>
+                                CAMERA STANDBY
+                            </strong>
+
+                            <p>
+                                Activate your camera to begin local video monitoring.
+                            </p>
+
+                        </div>
+
+
+                        <div class="video-label">
+                            LOCAL VIDEO INPUT
+                        </div>
+
+                    </div>
+
+
+                    <div class="panel-footer">
+
+                        <span>
+                            DEVICE
+                        </span>
+
+                        <span id="localDeviceLabel">
+                            DEFAULT CAMERA
+                        </span>
+
+                    </div>
+
+                </article>
+
+
+                <!-- =========================================
+                     REMOTE PARTICIPANT MONITOR
+                ========================================== -->
+
+                <article
+                    class="video-panel remote-panel"
+                    aria-label="Remote participant">
+
+
+                    <div class="panel-heading">
+
+                        <div class="panel-title-group">
+
+                            <span class="panel-indicator remote-indicator"></span>
+
+                            <div>
+
+                                <h3>REMOTE PARTICIPANT</h3>
+
+                                <span class="panel-subtitle">
+                                    PI220 / REMOTE-01
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        <span class="panel-badge remote-badge" id="remoteStatusText">
+                            NOT CONNECTED
+                        </span>
+
+                    </div>
+
+
+                    <!-- REMOTE VIDEO FRAME -->
+
+                    <div
+                        class="video-frame remote-video-frame"
+                        id="remoteFrame">
+
+
+                        <!-- FUTURE REMOTE VIDEO SOURCE -->
+
+                        <video
+                            id="remoteVideo"
+                            autoplay
+                            playsinline
+                            aria-label="Remote participant video">
+                        </video>
+
+
+                        <!-- REMOTE STANDBY SCREEN -->
+
+                        <div
+                            class="remote-placeholder"
+                            id="remotePlaceholder">
+
+                            <div class="remote-symbol">
+                                <span></span>
+                            </div>
+
+                            <strong>
+                                AWAITING CONNECTION
+                            </strong>
+
+                            <p>
+                                The remote video channel is currently inactive.
+                            </p>
+
+                            <span class="remote-channel-status">
+                                CHANNEL STANDBY
+                            </span>
+
+                        </div>
+
+
+                        <div class="video-label">
+                            REMOTE VIDEO INPUT
+                        </div>
+
+                    </div>
+
+
+                    <div class="panel-footer">
+
+                        <span>
+                            CONNECTION
+                        </span>
+
+                        <span id="remoteConnectionLabel">
+                            CHANNEL INACTIVE
+                        </span>
+
+                    </div>
+
+                </article>
+
+
+            </section>
+            <!-- END VIDEO MONITOR SYSTEM -->
+
+
+            <!-- =================================================
+                 04. LOCAL CAMERA CONTROL CONSOLE
+            ================================================== -->
+
+            <section
+                class="control-console"
+                aria-label="Camera control console">
+
+
+                <div class="console-heading">
+
+                    <div>
+
+                        <div class="eyebrow">
+                            DEVICE MANAGEMENT
+                        </div>
+
+                        <h3>Camera control</h3>
+
+                    </div>
+
+                    <span class="console-reference">
+                        CAM-01 / LOCAL
+                    </span>
+
+                </div>
+
+
+                <div class="controls">
+
+
+                    <!-- CAMERA START -->
+
+                    <button
+                        id="startButton"
+                        class="button primary"
+                        type="button">
+
+                        START CAMERA
+
+                    </button>
+
+
+                    <!-- CAMERA STOP -->
+
+                    <button
+                        id="stopButton"
+                        class="button"
+                        type="button"
+                        disabled>
+
+                        STOP CAMERA
+
+                    </button>
+
+
+                    <!-- CAMERA SELECTION -->
+
+                    <label class="select-wrap">
+
+                        <span>
+                            CAMERA DEVICE
+                        </span>
+
+                        <select
+                            id="cameraSelect"
+                            disabled
+                            aria-label="Select camera">
+
+                            <option value="">
+                                Default camera
+                            </option>
+
+                        </select>
+
+                    </label>
+
+
+                    <!-- FULLSCREEN -->
+
+                    <button
+                        id="fullscreenButton"
+                        class="button"
+                        type="button">
+
+                        FULLSCREEN
+
+                    </button>
+
+
+                    <!-- GRID -->
+
+                    <button
+                        id="tacticalToggle"
+                        class="button"
+                        type="button">
+
+                        GRID: ON
+
+                    </button>
+
+
+                    <!-- NIGHT VISION -->
+
+                    <button
+                        id="nightVisionToggle"
+                        class="button"
+                        type="button">
+
+                        NIGHT VISION: OFF
+
+                    </button>
+
+
+                </div>
+
+
+                <!-- SYSTEM MESSAGE -->
+
+                <div
+                    class="message-area"
+                    role="status"
+                    aria-live="polite">
+
+                    <span class="message-indicator"></span>
+
+                    <p id="message">
+                        Ready. Your camera will remain off until activated.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================================
+                 05. COMMUNICATIONS STATUS
+            ================================================== -->
+
+            <section
+                class="communications-status"
+                aria-label="Communications status">
+
+
+                <div class="communication-status-item">
+
+                    <span class="status-label">
+                        LOCAL VIDEO
+                    </span>
+
+                    <strong id="localVideoStatus">
+                        STANDBY
+                    </strong>
+
+                </div>
+
+
+                <div class="communication-status-item">
+
+                    <span class="status-label">
+                        REMOTE VIDEO
+                    </span>
+
+                    <strong id="remoteVideoStatus">
+                        INACTIVE
+                    </strong>
+
+                </div>
+
+
+                <div class="communication-status-item">
+
+                    <span class="status-label">
+                        COMMUNICATION CHANNEL
+                    </span>
+
+                    <strong id="channelStatus">
+                        NOT INITIALIZED
+                    </strong>
+
+                </div>
+
+
+            </section>
+
+
+        </section>
+        <!-- END COMMUNICATIONS WORKSPACE -->
+
+
+        <!-- =================================================
+             06. CORPORATE FOOTER
+        ================================================== -->
+
+        <footer>
+
+            <div class="footer-left">
+
+                <span class="footer-brand">
+                    PI220
+                </span>
+
+                <span>
+                    LIVE CAM · APPLICATION 001
+                </span>
 
             </div>
 
 
-            <!-- SYSTEM MESSAGE -->
-            <p id="message" class="message">
-                Ready. Your camera will remain off until you start it.
-            </p>
+            <div class="footer-right">
 
-        </section>
+                <span>
+                    INDEPENDENT APPLICATION DEVELOPMENT
+                </span>
 
+                <span class="footer-version">
+                    INTERFACE 1.0
+                </span>
 
-        <!-- FOOTER -->
-        <footer>
-
-            <span>
-                PI220 LIVE CAM · APPLICATION 001
-            </span>
-
-            <span>
-                INDEPENDENT APPLICATION DEVELOPMENT
-            </span>
+            </div>
 
         </footer>
 
+
     </main>
+    <!-- END PI220 APPLICATION SHELL -->
 
-<!-- PI220 ADAPTIVE LAYOUT ENGINE -->
-<script src="js/layout.js"></script>
 
-<!-- PI220 APPLICATION ENGINE -->
-<script src="js/app.js"></script>
+    <!-- =================================================
+         07. APPLICATION SCRIPTS
 
-    
+         Layout engine initializes first.
+         Camera engine initializes second.
+    ================================================== -->
+
+    <script src="js/layout.js"></script>
+
+    <script src="js/app.js"></script>
+
+
 </body>
+
 </html>
