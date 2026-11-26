@@ -1,55 +1,41 @@
 
 /* =========================================================
-   PARALLEL INDUSTRIES 220
-   PI220 LIVE CAM — APP-001
-   ADAPTIVE VISUAL SYSTEM
-   PRODUCTION MOCK-UP VERSION 1.0
-
-   Architecture:
-   css/style.css  = visual system
-   js/layout.js   = adaptive layout engine
-   js/app.js      = camera application logic
-
-   Layout modes:
-   desktop | compact | mobile
+   PI220 LIVE CAM
+   APPLICATION 001
+   CORPORATE COMMUNICATIONS WORKSTATION
+   CSS MASTER VERSION 1.0
    ========================================================= */
 
 
 /* =========================================================
-   01. DESIGN TOKENS
-========================================================= */
+   01. DESIGN SYSTEM
+   ========================================================= */
 
 :root {
     color-scheme: dark;
 
-    --bg-main: #040a12;
-    --bg-shell: #071321;
-    --bg-panel: #0a1928;
-    --bg-panel-light: #102438;
-    --bg-control: #0d2032;
+    --bg-main: #050c14;
+    --bg-shell: #081522;
+    --bg-panel: #0b1b2a;
+    --bg-panel-light: #102437;
+    --bg-control: #0c1d2c;
 
-    --cyan: #35c9e8;
-    --cyan-soft: #91eafa;
-    --cyan-dark: #167e9b;
-    --cyan-glow: rgba(53, 201, 232, 0.18);
+    --cyan: #38c9e8;
+    --cyan-light: #8be8f6;
+    --cyan-dark: #167f9c;
 
-    --gold: #c7a66a;
+    --green: #54d9a0;
+    --gold: #c5a66c;
+    --red: #e16d76;
 
-    --text-main: #e7f2f8;
-    --text-secondary: #a4bac9;
-    --text-muted: #71899b;
+    --text-main: #e6f0f6;
+    --text-secondary: #a0b5c3;
+    --text-muted: #71899a;
 
-    --border: rgba(105, 173, 202, 0.20);
-    --border-strong: rgba(53, 201, 232, 0.42);
-
-    --success: #4ed6a0;
-    --danger: #e16d76;
+    --border: rgba(106, 164, 190, 0.18);
+    --border-strong: rgba(56, 201, 232, 0.42);
 
     --font-main: Arial, Helvetica, sans-serif;
-
-    --radius-small: 3px;
-    --radius-medium: 6px;
-    --radius-large: 10px;
 
     --space-1: 5px;
     --space-2: 9px;
@@ -57,42 +43,35 @@
     --space-4: 20px;
     --space-5: 28px;
 
-    --app-width: 100%;
-    --app-height: 100%;
+    --radius: 5px;
+    --transition: 180ms ease;
 }
 
 
 /* =========================================================
-   02. RESET AND DOCUMENT FOUNDATION
-========================================================= */
+   02. GLOBAL FOUNDATION
+   ========================================================= */
 
-*,
-*::before,
-*::after {
+* {
     box-sizing: border-box;
 }
 
 html {
     width: 100%;
+    min-width: 0;
     min-height: 100%;
     margin: 0;
-
-    background: var(--bg-main);
-
-    scrollbar-width: thin;
-    scrollbar-color: #24465b #07111d;
 }
 
 body {
     width: 100%;
+    min-width: 0;
     min-height: 100vh;
-    min-height: 100svh;
-
+    min-height: 100dvh;
     margin: 0;
     padding: 0;
 
-    color: var(--text-main);
-    font-family: var(--font-main);
+    overflow: hidden;
 
     background:
         radial-gradient(
@@ -100,16 +79,12 @@ body {
             rgba(24, 76, 105, 0.20),
             transparent 58%
         ),
-        linear-gradient(
-            145deg,
-            #071321,
-            #030911 75%
-        );
+        var(--bg-main);
+
+    color: var(--text-main);
+    font-family: var(--font-main);
 
     -webkit-font-smoothing: antialiased;
-    text-rendering: optimizeLegibility;
-
-    overflow-x: hidden;
 }
 
 button,
@@ -121,24 +96,26 @@ button {
     -webkit-tap-highlight-color: transparent;
 }
 
-::selection {
-    color: #03111a;
-    background: var(--cyan);
+button:focus-visible,
+select:focus-visible {
+    outline: 2px solid var(--cyan);
+    outline-offset: 3px;
 }
 
 
 /* =========================================================
    03. APPLICATION SHELL
-========================================================= */
+   ========================================================= */
 
 .app-shell {
     position: relative;
 
     width: 100%;
-    max-width: 1600px;
+    height: 100vh;
+    height: 100dvh;
 
-    min-height: 100vh;
-    min-height: 100svh;
+    min-width: 0;
+    min-height: 0;
 
     margin: 0 auto;
 
@@ -147,63 +124,44 @@ button {
 
     background:
         linear-gradient(
-            180deg,
-            rgba(10, 25, 40, 0.98),
-            rgba(5, 14, 24, 0.99)
+            145deg,
+            rgba(12, 31, 48, 0.98),
+            rgba(5, 14, 23, 0.99)
         );
 
-    border-left: 1px solid rgba(105, 173, 202, 0.12);
-    border-right: 1px solid rgba(105, 173, 202, 0.12);
-
-    box-shadow:
-        0 25px 90px rgba(0, 0, 0, 0.28),
-        inset 0 1px 0 rgba(255, 255, 255, 0.025);
+    border: 1px solid var(--border);
 
     overflow: hidden;
 }
 
 
 /* =========================================================
-   04. CORPORATE COMMAND HEADER
-========================================================= */
+   04. CORPORATE HEADER
+   ========================================================= */
 
 .topbar {
     position: relative;
-    z-index: 20;
+    z-index: 5;
 
     flex: 0 0 auto;
 
     min-height: 76px;
-    padding: 12px clamp(16px, 2.5vw, 34px);
+    padding: 13px 22px;
 
     display: flex;
     align-items: center;
     justify-content: space-between;
+
     gap: 20px;
 
     background:
         linear-gradient(
-            105deg,
-            #102438,
-            #0a1928 58%,
-            #081522
+            110deg,
+            #10273a,
+            #091725 75%
         );
 
     border-bottom: 1px solid var(--border);
-}
-
-.topbar::after {
-    content: "";
-
-    position: absolute;
-    bottom: -1px;
-    left: 0;
-
-    width: 22%;
-    height: 1px;
-
-    background: var(--cyan);
-    box-shadow: 0 0 12px var(--cyan-glow);
 }
 
 .brand {
@@ -211,12 +169,12 @@ button {
 
     display: flex;
     align-items: center;
-    gap: 15px;
+    gap: 14px;
 }
 
 .brand-mark {
-    width: 48px;
-    height: 48px;
+    width: 45px;
+    height: 45px;
 
     flex: 0 0 auto;
 
@@ -224,28 +182,26 @@ button {
     align-items: center;
     justify-content: center;
 
-    color: var(--text-main);
-
-    background:
-        linear-gradient(
-            145deg,
-            rgba(53, 201, 232, 0.12),
-            rgba(22, 126, 155, 0.035)
-        );
+    background: rgba(56, 201, 232, 0.07);
 
     border: 1px solid var(--cyan-dark);
 
-    box-shadow:
-        inset 0 0 18px rgba(53, 201, 232, 0.07),
-        0 0 16px rgba(53, 201, 232, 0.04);
+    color: var(--text-main);
 
     font-size: 15px;
     font-weight: 800;
     letter-spacing: -1px;
+
+    box-shadow:
+        inset 0 0 18px rgba(56, 201, 232, 0.08);
 }
 
 .brand-mark span {
     color: var(--cyan);
+}
+
+.brand-information {
+    min-width: 0;
 }
 
 .eyebrow {
@@ -253,37 +209,49 @@ button {
 
     font-size: 9px;
     font-weight: 700;
+
     letter-spacing: 1.8px;
     text-transform: uppercase;
 }
 
 .brand h1 {
-    margin: 4px 0 0;
+    margin: 4px 0 2px;
 
     color: var(--text-main);
 
-    font-size: clamp(17px, 2vw, 22px);
-    font-weight: 600;
-    letter-spacing: 2.8px;
+    font-size: 21px;
+    font-weight: 700;
+
+    letter-spacing: 3px;
+}
+
+.brand-subtitle {
+    color: var(--text-muted);
+
+    font-size: 8px;
+    font-weight: 700;
+
+    letter-spacing: 1.4px;
 }
 
 
 /* =========================================================
-   05. CAMERA STATUS
-========================================================= */
+   05. SYSTEM STATUS
+   ========================================================= */
 
 .status-wrap {
+    flex: 0 0 auto;
+
     display: flex;
     align-items: center;
     gap: 9px;
 
-    color: var(--text-muted);
+    color: var(--text-secondary);
 
     font-size: 9px;
     font-weight: 700;
-    letter-spacing: 1.4px;
 
-    white-space: nowrap;
+    letter-spacing: 1.5px;
 }
 
 .status-dot {
@@ -294,48 +262,70 @@ button {
 
     border-radius: 50%;
 
-    background: #526475;
+    background: #617485;
 
-    box-shadow: 0 0 8px rgba(82, 100, 117, 0.25);
+    box-shadow: 0 0 8px rgba(97, 116, 133, 0.3);
 }
 
 .status-dot.live {
-    background: var(--success);
+    background: var(--green);
 
     box-shadow:
-        0 0 8px rgba(78, 214, 160, 0.75),
-        0 0 18px rgba(78, 214, 160, 0.3);
+        0 0 8px rgba(84, 217, 160, 0.7),
+        0 0 18px rgba(84, 217, 160, 0.3);
 }
 
 
 /* =========================================================
    06. MAIN WORKSPACE
-========================================================= */
+   ========================================================= */
 
 .workspace {
-    position: relative;
+    flex: 1 1 auto;
 
     width: 100%;
     min-width: 0;
+    min-height: 0;
 
-    flex: 1 0 auto;
-
-    padding:
-        clamp(14px, 2vw, 26px)
-        clamp(14px, 2.5vw, 34px);
+    padding: 20px 24px;
 
     display: flex;
     flex-direction: column;
+
+    gap: 17px;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    scrollbar-width: thin;
+    scrollbar-color: #31536a transparent;
 }
 
-.section-heading {
-    min-width: 0;
+.workspace::-webkit-scrollbar {
+    width: 6px;
+}
 
-    margin-bottom: clamp(12px, 1.6vw, 20px);
+.workspace::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.workspace::-webkit-scrollbar-thumb {
+    background: #31536a;
+    border-radius: 8px;
+}
+
+
+/* =========================================================
+   07. WORKSPACE HEADING
+   ========================================================= */
+
+.section-heading {
+    flex: 0 0 auto;
 
     display: flex;
     align-items: center;
     justify-content: space-between;
+
     gap: 15px;
 }
 
@@ -344,33 +334,184 @@ button {
 
     color: var(--text-main);
 
-    font-size: clamp(16px, 1.7vw, 20px);
+    font-size: 19px;
     font-weight: 500;
-    letter-spacing: 0.2px;
+    letter-spacing: 0.3px;
+}
+
+.workspace-description {
+    margin: 5px 0 0;
+
+    color: var(--text-muted);
+
+    font-size: 10px;
+    line-height: 1.5;
 }
 
 .privacy-tag {
     flex: 0 0 auto;
 
-    padding: 8px 11px;
+    min-height: 30px;
+    padding: 0 11px;
 
-    color: var(--success);
+    display: flex;
+    align-items: center;
+    gap: 8px;
 
-    background: rgba(78, 214, 160, 0.045);
+    color: var(--green);
 
-    border: 1px solid rgba(78, 214, 160, 0.23);
+    background: rgba(84, 217, 160, 0.045);
+
+    border: 1px solid rgba(84, 217, 160, 0.22);
 
     font-size: 8px;
     font-weight: 700;
     letter-spacing: 1px;
+}
 
-    white-space: nowrap;
+.privacy-indicator {
+    width: 6px;
+    height: 6px;
+
+    border-radius: 50%;
+
+    background: var(--green);
 }
 
 
 /* =========================================================
-   07. CAMERA MONITOR
-========================================================= */
+   08. DUAL VIDEO WORKSPACE
+   ========================================================= */
+
+.video-workspace {
+    width: 100%;
+    min-width: 0;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    align-items: start;
+
+    gap: 16px;
+}
+
+.video-panel {
+    min-width: 0;
+
+    padding: 12px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(14, 34, 51, 0.96),
+            rgba(8, 21, 33, 0.98)
+        );
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius);
+
+    box-shadow:
+        0 8px 22px rgba(0, 0, 0, 0.15),
+        inset 0 1px 0 rgba(255, 255, 255, 0.018);
+}
+
+
+/* =========================================================
+   09. VIDEO PANEL HEADERS
+   ========================================================= */
+
+.panel-heading {
+    min-height: 37px;
+    margin-bottom: 10px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 10px;
+}
+
+.panel-title-group {
+    min-width: 0;
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.panel-indicator {
+    width: 7px;
+    height: 7px;
+
+    flex: 0 0 auto;
+
+    border-radius: 50%;
+}
+
+.local-indicator {
+    background: var(--cyan);
+
+    box-shadow: 0 0 8px rgba(56, 201, 232, 0.5);
+}
+
+.remote-indicator {
+    background: #788b9b;
+}
+
+.panel-heading h3 {
+    margin: 0;
+
+    color: var(--text-main);
+
+    font-size: 10px;
+    font-weight: 700;
+
+    letter-spacing: 1.2px;
+}
+
+.panel-subtitle {
+    display: block;
+
+    margin-top: 4px;
+
+    color: var(--text-muted);
+
+    font-size: 8px;
+    letter-spacing: 1px;
+}
+
+.panel-badge {
+    flex: 0 0 auto;
+
+    padding: 5px 7px;
+
+    color: var(--cyan-light);
+
+    background: rgba(56, 201, 232, 0.06);
+
+    border: 1px solid rgba(56, 201, 232, 0.2);
+
+    font-size: 7px;
+    font-weight: 700;
+
+    letter-spacing: 1px;
+}
+
+.remote-badge {
+    color: var(--text-muted);
+
+    background: rgba(120, 139, 155, 0.06);
+
+    border-color: var(--border);
+}
+
+
+/* =========================================================
+   10. SQUARE VIDEO FRAME
+   ========================================================= */
 
 .video-frame {
     position: relative;
@@ -378,51 +519,52 @@ button {
 
     width: 100%;
 
-    flex: 0 0 auto;
+    aspect-ratio: 1 / 1;
 
-    height: clamp(260px, 48vh, 680px);
-    height: clamp(260px, 48svh, 680px);
-
-    aspect-ratio: auto;
+    min-width: 0;
 
     overflow: hidden;
 
     background:
         radial-gradient(
-            ellipse at 50% 45%,
-            #10283a 0%,
-            #071522 43%,
-            #02070d 100%
+            circle at 50% 42%,
+            #102b40,
+            #071522 67%,
+            #030a11
         );
 
     border: 1px solid var(--border-strong);
-    border-radius: var(--radius-medium);
 
-    box-shadow:
-        inset 0 0 55px rgba(0, 0, 0, 0.55),
-        0 12px 35px rgba(0, 0, 0, 0.20),
-        0 0 18px rgba(53, 201, 232, 0.035);
+    border-radius: 3px;
 }
 
-.video-frame::before {
-    content: "";
 
+/* Local camera video */
+
+#cameraVideo,
+#remoteVideo {
     position: absolute;
     inset: 0;
 
-    z-index: 2;
+    z-index: 1;
 
-    pointer-events: none;
+    display: none;
 
-    background:
-        linear-gradient(
-            180deg,
-            rgba(0, 0, 0, 0.13),
-            transparent 17%,
-            transparent 82%,
-            rgba(0, 0, 0, 0.24)
-        );
+    width: 100%;
+    height: 100%;
+
+    background: #02070c;
+
+    object-fit: cover;
 }
+
+#cameraVideo.active,
+#remoteVideo.active {
+    display: block;
+}
+
+
+/* Subtle frame shading */
 
 .video-frame::after {
     content: "";
@@ -434,51 +576,34 @@ button {
 
     pointer-events: none;
 
-    border: 1px solid rgba(255, 255, 255, 0.025);
-}
-
-
-/* Camera stream */
-
-#cameraVideo {
-    position: absolute;
-    inset: 0;
-
-    z-index: 1;
-
-    width: 100%;
-    height: 100%;
-
-    display: none;
-
-    object-fit: contain;
-
-    background: #02070c;
-
-    transition: filter 0.25s ease;
-}
-
-#cameraVideo.active {
-    display: block;
+    background:
+        linear-gradient(
+            180deg,
+            rgba(0, 0, 0, 0.12),
+            transparent 20%,
+            transparent 80%,
+            rgba(0, 0, 0, 0.20)
+        );
 }
 
 
 /* =========================================================
-   08. CAMERA STANDBY INTERFACE
-========================================================= */
+   11. LOCAL CAMERA STANDBY
+   ========================================================= */
 
-.placeholder {
+.placeholder,
+.remote-placeholder {
     position: absolute;
     inset: 0;
 
     z-index: 3;
 
-    padding: 24px;
-
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
+
+    padding: 18px;
 
     text-align: center;
 }
@@ -488,66 +613,168 @@ button {
 
     color: var(--cyan);
 
-    font-size: 46px;
+    font-size: 39px;
     font-weight: 300;
 
     text-shadow:
-        0 0 16px rgba(53, 201, 232, 0.25),
-        0 0 35px rgba(53, 201, 232, 0.12);
+        0 0 20px rgba(56, 201, 232, 0.4);
 }
 
-.placeholder strong {
+.placeholder strong,
+.remote-placeholder strong {
     color: var(--text-main);
 
-    font-size: 11px;
+    font-size: 10px;
     font-weight: 700;
-    letter-spacing: 2.8px;
+
+    letter-spacing: 2px;
 }
 
-.placeholder p {
-    max-width: 390px;
+.placeholder p,
+.remote-placeholder p {
+    max-width: 240px;
 
     margin: 10px 0 0;
 
     color: var(--text-muted);
 
-    font-size: 11px;
-    line-height: 1.65;
+    font-size: 10px;
+    line-height: 1.6;
 }
+
+
+/* =========================================================
+   12. REMOTE PARTICIPANT STANDBY
+   ========================================================= */
+
+.remote-symbol {
+    position: relative;
+
+    width: 49px;
+    height: 49px;
+
+    margin-bottom: 17px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid rgba(120, 155, 180, 0.35);
+
+    border-radius: 50%;
+}
+
+.remote-symbol::before {
+    content: "";
+
+    position: absolute;
+
+    width: 17px;
+    height: 17px;
+
+    top: 8px;
+
+    border: 1px solid #8da7b8;
+
+    border-radius: 50%;
+}
+
+.remote-symbol::after {
+    content: "";
+
+    position: absolute;
+
+    width: 28px;
+    height: 13px;
+
+    bottom: 7px;
+
+    border: 1px solid #8da7b8;
+
+    border-radius: 15px 15px 8px 8px;
+}
+
+.remote-channel-status {
+    margin-top: 17px;
+
+    padding: 5px 9px;
+
+    color: var(--text-muted);
+
+    border: 1px solid var(--border);
+
+    font-size: 7px;
+    font-weight: 700;
+
+    letter-spacing: 1.5px;
+}
+
+
+/* =========================================================
+   13. VIDEO LABELS
+   ========================================================= */
 
 .video-label {
     position: absolute;
 
-    left: 14px;
-    bottom: 13px;
+    left: 10px;
+    bottom: 10px;
 
-    z-index: 11;
+    z-index: 5;
 
-    padding: 7px 10px;
+    padding: 6px 8px;
 
-    color: var(--cyan-soft);
+    color: var(--cyan-light);
 
     background: rgba(3, 10, 17, 0.82);
 
-    border: 1px solid rgba(53, 201, 232, 0.22);
+    border: 1px solid rgba(56, 201, 232, 0.20);
 
-    font-size: 8px;
+    font-size: 7px;
     font-weight: 700;
-    letter-spacing: 1.4px;
+
+    letter-spacing: 1.2px;
 
     pointer-events: none;
 }
 
 
 /* =========================================================
-   09. TACTICAL VISION OVERLAY
-========================================================= */
+   14. VIDEO PANEL FOOTER
+   ========================================================= */
+
+.panel-footer {
+    min-height: 27px;
+    padding-top: 9px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 10px;
+
+    color: var(--text-muted);
+
+    font-size: 7px;
+    font-weight: 700;
+
+    letter-spacing: 1px;
+}
+
+.panel-footer span:last-child {
+    color: var(--text-secondary);
+}
+
+
+/* =========================================================
+   15. TACTICAL OPTICAL OVERLAY
+   ========================================================= */
 
 .tactical-overlay {
     position: absolute;
     inset: 0;
 
-    z-index: 10;
+    z-index: 4;
 
     display: none;
 
@@ -571,35 +798,36 @@ button {
 
     background-image:
         linear-gradient(
-            rgba(53, 201, 232, 0.105) 1px,
+            rgba(56, 201, 232, 0.11) 1px,
             transparent 1px
         ),
         linear-gradient(
             90deg,
-            rgba(53, 201, 232, 0.105) 1px,
+            rgba(56, 201, 232, 0.11) 1px,
             transparent 1px
         );
 
-    background-size: 42px 42px;
+    background-size: 32px 32px;
 
-    opacity: 0.58;
+    opacity: 0.65;
 }
 
 
-/* Central optical reticle */
+/* Crosshair */
 
 .tactical-crosshair {
     position: absolute;
 
-    top: 50%;
     left: 50%;
+    top: 50%;
 
-    width: 88px;
-    height: 88px;
+    width: 75px;
+    height: 75px;
 
     transform: translate(-50%, -50%);
 
-    border: 1px solid rgba(53, 201, 232, 0.55);
+    border: 1px solid rgba(56, 201, 232, 0.55);
+
     border-radius: 50%;
 }
 
@@ -609,87 +837,89 @@ button {
 
     position: absolute;
 
-    background: rgba(53, 201, 232, 0.62);
+    background: rgba(56, 201, 232, 0.65);
 }
 
 .tactical-crosshair::before {
-    top: -16px;
-    left: 50%;
-
     width: 1px;
-    height: 118px;
+    height: 100px;
+
+    left: 50%;
+    top: -13px;
 }
 
 .tactical-crosshair::after {
-    top: 50%;
-    left: -16px;
-
-    width: 118px;
     height: 1px;
+    width: 100px;
+
+    top: 50%;
+    left: -13px;
 }
 
 .tactical-crosshair span {
     position: absolute;
 
-    top: 50%;
-    left: 50%;
+    width: 7px;
+    height: 7px;
 
-    width: 8px;
-    height: 8px;
+    left: 50%;
+    top: 50%;
 
     transform: translate(-50%, -50%);
 
-    border: 1px solid var(--cyan-soft);
+    border: 1px solid var(--cyan-light);
+
     border-radius: 50%;
 }
 
 
-/* Optical data labels */
+/* Coordinates */
 
 .tactical-coordinate {
     position: absolute;
 
-    padding: 7px 9px;
+    padding: 6px 8px;
 
-    color: var(--cyan-soft);
+    color: var(--cyan-light);
 
-    background: rgba(2, 12, 20, 0.66);
+    background: rgba(2, 12, 20, 0.72);
 
-    border: 1px solid rgba(53, 201, 232, 0.2);
+    border: 1px solid rgba(56, 201, 232, 0.18);
 
-    font-size: 8px;
+    font-size: 7px;
     font-weight: 700;
-    letter-spacing: 1.3px;
+
+    letter-spacing: 1px;
 }
 
 .top-left {
-    top: 15px;
-    left: 15px;
+    top: 11px;
+    left: 11px;
 }
 
 .top-right {
-    top: 15px;
-    right: 15px;
+    top: 11px;
+    right: 11px;
 }
 
 .bottom-left {
-    bottom: 15px;
-    left: 15px;
+    bottom: 11px;
+    left: 11px;
 }
 
 .bottom-right {
-    right: 15px;
-    bottom: 15px;
+    bottom: 11px;
+    right: 11px;
 }
 
 
-/* Optical corner brackets */
+/* Corner markers */
 
 .corner {
     position: absolute;
 
-    width: 24px;
-    height: 24px;
+    width: 19px;
+    height: 19px;
 
     border-color: var(--cyan);
     border-style: solid;
@@ -698,37 +928,31 @@ button {
 }
 
 .corner-tl {
-    top: 10px;
-    left: 10px;
-
+    top: 7px;
+    left: 7px;
     border-width: 2px 0 0 2px;
 }
 
 .corner-tr {
-    top: 10px;
-    right: 10px;
-
+    top: 7px;
+    right: 7px;
     border-width: 2px 2px 0 0;
 }
 
 .corner-bl {
-    bottom: 10px;
-    left: 10px;
-
+    bottom: 7px;
+    left: 7px;
     border-width: 0 0 2px 2px;
 }
 
 .corner-br {
-    right: 10px;
-    bottom: 10px;
-
+    bottom: 7px;
+    right: 7px;
     border-width: 0 2px 2px 0;
 }
 
 
-/* =========================================================
-   10. GRID CONTROL
-========================================================= */
+/* Grid toggle */
 
 .video-frame.grid-disabled .tactical-overlay::before {
     display: none;
@@ -740,8 +964,8 @@ button {
 
 
 /* =========================================================
-   11. NIGHT VISION
-========================================================= */
+   16. NIGHT VISION
+   ========================================================= */
 
 .video-frame.night-vision #cameraVideo {
     filter:
@@ -756,19 +980,18 @@ button {
 .video-frame.night-vision .tactical-overlay::before {
     background-image:
         linear-gradient(
-            rgba(95, 255, 125, 0.15) 1px,
+            rgba(95, 255, 125, 0.16) 1px,
             transparent 1px
         ),
         linear-gradient(
             90deg,
-            rgba(95, 255, 125, 0.15) 1px,
+            rgba(95, 255, 125, 0.16) 1px,
             transparent 1px
         );
 }
 
 .video-frame.night-vision .tactical-coordinate {
     color: #a5ffad;
-
     border-color: rgba(95, 255, 125, 0.4);
 }
 
@@ -782,103 +1005,122 @@ button {
 
 
 /* =========================================================
-   12. CAMERA CONTROL CONSOLE
-========================================================= */
+   17. CAMERA CONTROL CONSOLE
+   ========================================================= */
 
-.controls {
-    width: 100%;
+.control-console {
+    flex: 0 0 auto;
+
     min-width: 0;
 
-    margin-top: 16px;
+    padding: 15px 17px;
 
+    background:
+        linear-gradient(
+            110deg,
+            rgba(13, 31, 47, 0.95),
+            rgba(8, 21, 33, 0.96)
+        );
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius);
+}
+
+.console-heading {
+    margin-bottom: 13px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+}
+
+.console-heading h3 {
+    margin: 4px 0 0;
+
+    color: var(--text-main);
+
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.console-reference {
+    color: var(--text-muted);
+
+    font-size: 8px;
+    font-weight: 700;
+
+    letter-spacing: 1px;
+}
+
+
+/* =========================================================
+   18. CONTROL BUTTONS
+   ========================================================= */
+
+.controls {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
 
-    gap: 9px;
+    gap: 8px;
 }
 
-
-/* Buttons */
-
 .button {
-    min-height: 39px;
-    padding: 0 15px;
+    min-height: 36px;
 
-    color: var(--text-main);
+    padding: 0 13px;
 
-    background:
-        linear-gradient(
-            180deg,
-            #122b40,
-            #0c1e30
-        );
+    color: var(--text-secondary);
+
+    background: #102538;
 
     border: 1px solid var(--border);
-    border-radius: var(--radius-small);
+
+    border-radius: 3px;
 
     font-family: inherit;
+
     font-size: 8px;
     font-weight: 700;
+
     letter-spacing: 1px;
 
     cursor: pointer;
 
     transition:
-        background 0.18s ease,
-        border-color 0.18s ease,
-        color 0.18s ease,
-        box-shadow 0.18s ease,
-        transform 0.18s ease;
+        background var(--transition),
+        border-color var(--transition),
+        color var(--transition),
+        box-shadow var(--transition);
 }
 
 .button:hover:not(:disabled) {
-    color: var(--cyan-soft);
+    color: var(--cyan-light);
 
-    background: #16344a;
+    background: #15334a;
 
     border-color: var(--cyan-dark);
-
-    box-shadow:
-        0 0 13px rgba(53, 201, 232, 0.07);
 }
-
-.button:active:not(:disabled) {
-    transform: translateY(1px);
-}
-
-.button:focus-visible {
-    outline: 2px solid var(--cyan);
-    outline-offset: 3px;
-}
-
-
-/* Primary action */
 
 .button.primary {
-    color: #03111a;
+    color: #03131b;
 
-    background:
-        linear-gradient(
-            180deg,
-            #53d8ed,
-            #28b9d7
-        );
+    background: var(--cyan);
 
     border-color: var(--cyan);
 }
 
 .button.primary:hover:not(:disabled) {
-    color: #03111a;
+    color: #03131b;
 
-    background: var(--cyan-soft);
+    background: var(--cyan-light);
 
     box-shadow:
-        0 0 17px rgba(53, 201, 232, 0.24);
+        0 0 15px rgba(56, 201, 232, 0.18);
 }
-
-
-/* Disabled state */
 
 .button:disabled {
     opacity: 0.35;
@@ -887,44 +1129,43 @@ button {
 
 
 /* =========================================================
-   13. CAMERA SELECTOR
-========================================================= */
+   19. CAMERA SELECTOR
+   ========================================================= */
 
 .select-wrap {
-    min-height: 39px;
-    padding: 0 10px;
+    min-height: 36px;
+
+    padding: 0 9px;
 
     display: flex;
     align-items: center;
-    gap: 9px;
+
+    gap: 8px;
 
     color: var(--text-muted);
 
-    background: #0b1c2c;
+    background: #0b1b29;
 
     border: 1px solid var(--border);
-    border-radius: var(--radius-small);
 
     font-size: 8px;
     font-weight: 700;
-    letter-spacing: 1px;
-}
 
-.select-wrap:focus-within {
-    border-color: var(--cyan-dark);
+    letter-spacing: 0.8px;
 }
 
 .select-wrap select {
-    min-width: 110px;
+    min-width: 100px;
     max-width: 190px;
 
-    padding: 8px 5px;
+    padding: 7px 4px;
 
     color: var(--text-main);
 
     background: transparent;
 
     border: none;
+
     outline: none;
 
     font-family: inherit;
@@ -942,44 +1183,118 @@ button {
 
 
 /* =========================================================
-   14. SYSTEM MESSAGE
-========================================================= */
+   20. SYSTEM MESSAGE
+   ========================================================= */
+
+.message-area {
+    margin-top: 12px;
+
+    min-height: 19px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 9px;
+}
+
+.message-indicator {
+    width: 5px;
+    height: 5px;
+
+    flex: 0 0 auto;
+
+    border-radius: 50%;
+
+    background: var(--green);
+
+    box-shadow: 0 0 7px rgba(84, 217, 160, 0.3);
+}
 
 .message {
-    min-height: 18px;
-
-    margin: 13px 0 0;
+    margin: 0;
 
     color: var(--text-muted);
 
-    font-size: 10px;
-    line-height: 1.6;
+    font-size: 9px;
+    line-height: 1.5;
 }
 
 
 /* =========================================================
-   15. CORPORATE FOOTER
-========================================================= */
+   21. COMMUNICATIONS STATUS
+   ========================================================= */
+
+.communications-status {
+    flex: 0 0 auto;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 9px;
+}
+
+.communication-status-item {
+    min-width: 0;
+
+    min-height: 48px;
+
+    padding: 9px 11px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    gap: 5px;
+
+    background: rgba(11, 27, 42, 0.78);
+
+    border: 1px solid var(--border);
+}
+
+.status-label {
+    color: var(--text-muted);
+
+    font-size: 7px;
+    font-weight: 700;
+
+    letter-spacing: 1px;
+}
+
+.communication-status-item strong {
+    overflow: hidden;
+
+    color: var(--text-secondary);
+
+    font-size: 8px;
+    font-weight: 700;
+
+    letter-spacing: 0.8px;
+
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+
+/* =========================================================
+   22. CORPORATE FOOTER
+   ========================================================= */
 
 footer {
-    position: relative;
-
-    min-height: 43px;
-    padding: 11px clamp(16px, 2.5vw, 34px);
-
     flex: 0 0 auto;
+
+    min-height: 39px;
+
+    padding: 9px 19px;
 
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 14px;
 
-    background:
-        linear-gradient(
-            90deg,
-            #081522,
-            #0b1b2a
-        );
+    gap: 12px;
+
+    background: #07121e;
 
     border-top: 1px solid var(--border);
 
@@ -987,13 +1302,264 @@ footer {
 
     font-size: 7px;
     font-weight: 700;
-    letter-spacing: 1.2px;
+
+    letter-spacing: 1px;
+}
+
+.footer-left,
+.footer-right {
+    min-width: 0;
+
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 9px;
+}
+
+.footer-brand {
+    color: var(--cyan);
+}
+
+.footer-version {
+    color: var(--cyan-dark);
 }
 
 
 /* =========================================================
-   16. FULLSCREEN CAMERA
-========================================================= */
+   23. ADAPTIVE ENGINE — DESKTOP
+   ========================================================= */
+
+.app-shell[data-layout="desktop"] .workspace {
+    padding: 20px 24px;
+}
+
+.app-shell[data-layout="desktop"] .video-workspace {
+    gap: 18px;
+}
+
+
+/* =========================================================
+   24. ADAPTIVE ENGINE — COMPACT DESKTOP
+   ========================================================= */
+
+.app-shell[data-layout="compact"] .topbar {
+    min-height: 62px;
+    padding: 9px 16px;
+}
+
+.app-shell[data-layout="compact"] .brand-mark {
+    width: 37px;
+    height: 37px;
+}
+
+.app-shell[data-layout="compact"] .brand h1 {
+    font-size: 17px;
+}
+
+.app-shell[data-layout="compact"] .workspace {
+    padding: 13px 17px;
+    gap: 11px;
+}
+
+.app-shell[data-layout="compact"] .section-heading h2 {
+    font-size: 16px;
+}
+
+.app-shell[data-layout="compact"] .video-workspace {
+    gap: 12px;
+}
+
+.app-shell[data-layout="compact"] .video-panel {
+    padding: 9px;
+}
+
+.app-shell[data-layout="compact"] .panel-heading {
+    min-height: 30px;
+    margin-bottom: 7px;
+}
+
+.app-shell[data-layout="compact"] .control-console {
+    padding: 11px 13px;
+}
+
+.app-shell[data-layout="compact"] .console-heading {
+    margin-bottom: 8px;
+}
+
+.app-shell[data-layout="compact"] .button {
+    min-height: 32px;
+    padding: 0 10px;
+}
+
+.app-shell[data-layout="compact"] .communications-status {
+    gap: 7px;
+}
+
+.app-shell[data-layout="compact"] .communication-status-item {
+    min-height: 39px;
+    padding: 7px 9px;
+}
+
+.app-shell[data-layout="compact"] footer {
+    min-height: 32px;
+    padding: 7px 14px;
+}
+
+
+/* =========================================================
+   25. ADAPTIVE ENGINE — MOBILE
+   ========================================================= */
+
+.app-shell[data-layout="mobile"] {
+    border: none;
+}
+
+.app-shell[data-layout="mobile"] .topbar {
+    min-height: 67px;
+    padding: 10px 13px;
+}
+
+.app-shell[data-layout="mobile"] .brand {
+    gap: 10px;
+}
+
+.app-shell[data-layout="mobile"] .brand-mark {
+    width: 38px;
+    height: 38px;
+    font-size: 13px;
+}
+
+.app-shell[data-layout="mobile"] .brand h1 {
+    font-size: 17px;
+    letter-spacing: 2px;
+}
+
+.app-shell[data-layout="mobile"] .brand-subtitle {
+    font-size: 7px;
+    letter-spacing: 0.8px;
+}
+
+.app-shell[data-layout="mobile"] .eyebrow {
+    font-size: 7px;
+    letter-spacing: 1px;
+}
+
+.app-shell[data-layout="mobile"] .status-wrap {
+    gap: 6px;
+    font-size: 7px;
+    letter-spacing: 0.8px;
+}
+
+.app-shell[data-layout="mobile"] .workspace {
+    padding: 15px 12px;
+    gap: 13px;
+}
+
+.app-shell[data-layout="mobile"] .section-heading {
+    align-items: flex-start;
+}
+
+.app-shell[data-layout="mobile"] .section-heading h2 {
+    font-size: 16px;
+}
+
+.app-shell[data-layout="mobile"] .workspace-description {
+    font-size: 9px;
+}
+
+.app-shell[data-layout="mobile"] .privacy-tag {
+    min-height: 25px;
+    padding: 0 7px;
+    font-size: 7px;
+}
+
+.app-shell[data-layout="mobile"] .video-workspace {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+}
+
+.app-shell[data-layout="mobile"] .video-panel {
+    padding: 10px;
+}
+
+.app-shell[data-layout="mobile"] .video-frame {
+    aspect-ratio: 1 / 1;
+}
+
+.app-shell[data-layout="mobile"] .control-console {
+    padding: 12px;
+}
+
+.app-shell[data-layout="mobile"] .controls {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.app-shell[data-layout="mobile"] .button {
+    width: 100%;
+    min-width: 0;
+    min-height: 40px;
+    padding: 0 6px;
+    font-size: 8px;
+}
+
+.app-shell[data-layout="mobile"] .select-wrap {
+    grid-column: 1 / -1;
+    width: 100%;
+    min-height: 40px;
+    justify-content: space-between;
+}
+
+.app-shell[data-layout="mobile"] .select-wrap select {
+    flex: 1;
+    max-width: 70%;
+}
+
+.app-shell[data-layout="mobile"] .communications-status {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.app-shell[data-layout="mobile"] footer {
+    padding: 11px 13px;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 7px;
+}
+
+
+/* =========================================================
+   26. NARROW MOBILE
+   ========================================================= */
+
+@media (max-width: 390px) {
+
+    .app-shell[data-layout="mobile"] .section-heading {
+        flex-direction: column;
+    }
+
+    .app-shell[data-layout="mobile"] .privacy-tag {
+        align-self: flex-start;
+    }
+
+    .app-shell[data-layout="mobile"] .panel-heading h3 {
+        font-size: 9px;
+    }
+
+    .app-shell[data-layout="mobile"] .panel-badge {
+        font-size: 6px;
+    }
+
+    .app-shell[data-layout="mobile"] .camera-symbol {
+        font-size: 32px;
+    }
+
+}
+
+
+/* =========================================================
+   27. FULLSCREEN MODE
+   ========================================================= */
 
 .video-frame:fullscreen {
     width: 100%;
@@ -1004,310 +1570,26 @@ footer {
 
     aspect-ratio: auto;
 
-    border: 0;
+    border: none;
     border-radius: 0;
 
     background: #02070c;
 }
 
-.video-frame:fullscreen #cameraVideo {
+.video-frame:fullscreen #cameraVideo,
+.video-frame:fullscreen #remoteVideo {
     object-fit: contain;
 }
 
 .video-frame:fullscreen .tactical-crosshair {
-    width: 120px;
-    height: 120px;
+    width: 110px;
+    height: 110px;
 }
 
 
 /* =========================================================
-   17. DESKTOP LAYOUT
-========================================================= */
-
-.app-shell[data-layout="desktop"] {
-    width: 100%;
-    max-width: 1600px;
-}
-
-.app-shell[data-layout="desktop"] .workspace {
-    padding-top: 22px;
-    padding-bottom: 20px;
-}
-
-.app-shell[data-layout="desktop"] .video-frame {
-    height: clamp(300px, 48svh, 680px);
-}
-
-
-/* =========================================================
-   18. COMPACT DESKTOP LAYOUT
-========================================================= */
-
-.app-shell[data-layout="compact"] {
-    min-height: 100svh;
-}
-
-.app-shell[data-layout="compact"] .topbar {
-    min-height: 59px;
-    padding-top: 8px;
-    padding-bottom: 8px;
-}
-
-.app-shell[data-layout="compact"] .brand-mark {
-    width: 38px;
-    height: 38px;
-
-    font-size: 13px;
-}
-
-.app-shell[data-layout="compact"] .brand h1 {
-    font-size: 17px;
-}
-
-.app-shell[data-layout="compact"] .workspace {
-    padding: 13px 20px;
-}
-
-.app-shell[data-layout="compact"] .section-heading {
-    margin-bottom: 10px;
-}
-
-.app-shell[data-layout="compact"] .section-heading h2 {
-    font-size: 16px;
-}
-
-.app-shell[data-layout="compact"] .video-frame {
-    height: clamp(180px, 34svh, 310px);
-}
-
-.app-shell[data-layout="compact"] .controls {
-    margin-top: 11px;
-    gap: 7px;
-}
-
-.app-shell[data-layout="compact"] .button,
-.app-shell[data-layout="compact"] .select-wrap {
-    min-height: 34px;
-}
-
-.app-shell[data-layout="compact"] .message {
-    margin-top: 8px;
-    font-size: 9px;
-}
-
-.app-shell[data-layout="compact"] footer {
-    min-height: 33px;
-    padding-top: 8px;
-    padding-bottom: 8px;
-}
-
-
-/* =========================================================
-   19. MOBILE LAYOUT
-========================================================= */
-
-.app-shell[data-layout="mobile"] {
-    width: 100%;
-    min-height: 100svh;
-
-    border: 0;
-    border-radius: 0;
-}
-
-.app-shell[data-layout="mobile"] .topbar {
-    min-height: 67px;
-    padding: 10px 14px;
-
-    gap: 10px;
-}
-
-.app-shell[data-layout="mobile"] .brand {
-    gap: 10px;
-}
-
-.app-shell[data-layout="mobile"] .brand-mark {
-    width: 39px;
-    height: 39px;
-
-    font-size: 13px;
-}
-
-.app-shell[data-layout="mobile"] .brand h1 {
-    font-size: 16px;
-    letter-spacing: 1.8px;
-}
-
-.app-shell[data-layout="mobile"] .eyebrow {
-    font-size: 7px;
-    letter-spacing: 1px;
-}
-
-.app-shell[data-layout="mobile"] .status-wrap {
-    gap: 6px;
-
-    font-size: 7px;
-    letter-spacing: 0.7px;
-}
-
-.app-shell[data-layout="mobile"] .workspace {
-    padding: 16px 13px 20px;
-}
-
-.app-shell[data-layout="mobile"] .section-heading {
-    margin-bottom: 12px;
-
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 9px;
-}
-
-.app-shell[data-layout="mobile"] .section-heading h2 {
-    font-size: 17px;
-}
-
-.app-shell[data-layout="mobile"] .privacy-tag {
-    padding: 6px 8px;
-    font-size: 7px;
-}
-
-.app-shell[data-layout="mobile"] .video-frame {
-    height: auto;
-    min-height: 0;
-
-    aspect-ratio: 4 / 3;
-}
-
-.app-shell[data-layout="mobile"] .placeholder {
-    padding: 16px;
-}
-
-.app-shell[data-layout="mobile"] .camera-symbol {
-    margin-bottom: 10px;
-    font-size: 38px;
-}
-
-.app-shell[data-layout="mobile"] .placeholder strong {
-    font-size: 10px;
-    letter-spacing: 2px;
-}
-
-.app-shell[data-layout="mobile"] .placeholder p {
-    max-width: 280px;
-    font-size: 10px;
-}
-
-.app-shell[data-layout="mobile"] .controls {
-    margin-top: 12px;
-
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
-}
-
-.app-shell[data-layout="mobile"] .button {
-    width: 100%;
-    min-width: 0;
-    min-height: 40px;
-
-    padding: 0 5px;
-
-    font-size: 7px;
-    letter-spacing: 0.6px;
-}
-
-.app-shell[data-layout="mobile"] .select-wrap {
-    grid-column: 1 / -1;
-
-    width: 100%;
-    min-height: 40px;
-
-    justify-content: space-between;
-}
-
-.app-shell[data-layout="mobile"] .select-wrap select {
-    min-width: 0;
-    max-width: 72%;
-
-    flex: 1;
-}
-
-.app-shell[data-layout="mobile"] .tactical-coordinate {
-    padding: 5px 6px;
-
-    font-size: 6px;
-    letter-spacing: 0.6px;
-}
-
-.app-shell[data-layout="mobile"] .tactical-crosshair {
-    width: 65px;
-    height: 65px;
-}
-
-.app-shell[data-layout="mobile"] .tactical-crosshair::before {
-    top: -12px;
-    height: 88px;
-}
-
-.app-shell[data-layout="mobile"] .tactical-crosshair::after {
-    left: -12px;
-    width: 88px;
-}
-
-.app-shell[data-layout="mobile"] .video-label {
-    left: 9px;
-    bottom: 9px;
-
-    padding: 5px 7px;
-
-    font-size: 7px;
-}
-
-.app-shell[data-layout="mobile"] footer {
-    min-height: 39px;
-    padding: 11px 14px;
-
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 7px;
-
-    font-size: 6px;
-}
-
-
-/* =========================================================
-   20. VERY NARROW MOBILE SCREENS
-========================================================= */
-
-@media (max-width: 380px) {
-
-    .app-shell[data-layout="mobile"] .status-wrap {
-        font-size: 6px;
-    }
-
-    .app-shell[data-layout="mobile"] .brand {
-        gap: 7px;
-    }
-
-    .app-shell[data-layout="mobile"] .brand-mark {
-        width: 34px;
-        height: 34px;
-    }
-
-    .app-shell[data-layout="mobile"] .brand h1 {
-        font-size: 14px;
-    }
-
-    .app-shell[data-layout="mobile"] .tactical-coordinate {
-        padding: 4px;
-        font-size: 5px;
-    }
-
-}
-
-
-/* =========================================================
-   21. FULLSCREEN AND REDUCED MOTION
-========================================================= */
+   28. ACCESSIBILITY & MOTION
+   ========================================================= */
 
 @media (prefers-reduced-motion: reduce) {
 
@@ -1315,77 +1597,13 @@ footer {
     *::before,
     *::after {
         scroll-behavior: auto !important;
-        transition-duration: 0.01ms !important;
         animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
     }
 
 }
 
 
 /* =========================================================
-   22. LEGACY BROWSER FALLBACKS
-========================================================= */
-
-/* Default layout remains usable without ResizeObserver. */
-
-@media (max-width: 760px) {
-
-    .app-shell:not([data-layout]) .workspace {
-        padding: 16px 13px 20px;
-    }
-
-    .app-shell:not([data-layout]) .video-frame {
-        height: auto;
-        min-height: 0;
-        aspect-ratio: 4 / 3;
-    }
-
-    .app-shell:not([data-layout]) .controls {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .app-shell:not([data-layout]) .button {
-        width: 100%;
-    }
-
-    .app-shell:not([data-layout]) .select-wrap {
-        grid-column: 1 / -1;
-    }
-
-}
-
-
-/* =========================================================
-   23. SCROLLBAR PRESENTATION
-========================================================= */
-
-* {
-    scrollbar-width: thin;
-    scrollbar-color: #24465b #07111d;
-}
-
-*::-webkit-scrollbar {
-    width: 7px;
-    height: 7px;
-}
-
-*::-webkit-scrollbar-track {
-    background: #07111d;
-}
-
-*::-webkit-scrollbar-thumb {
-    background: #24465b;
-    border-radius: 8px;
-}
-
-*::-webkit-scrollbar-thumb:hover {
-    background: #34718b;
-}
-
-
-/* =========================================================
-   END OF PI220 LIVE CAM
-   ADAPTIVE VISUAL SYSTEM v1.0
-========================================================= */
+   END OF PI220 LIVE CAM CSS MASTER 1.0
+   ========================================================= */
